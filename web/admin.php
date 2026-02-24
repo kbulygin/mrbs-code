@@ -328,6 +328,7 @@ $res = db()->query($sql);
 
 $enabled_areas = array();
 $disabled_areas = array();
+$first_area = null;
 
 while (false !== ($row = $res->next_row_keyed()))
 {
@@ -338,6 +339,9 @@ while (false !== ($row = $res->next_row_keyed()))
   else
   {
     $enabled_areas[$row['id']] = $row['area_name'];
+  }
+  if (empty($first_area)) {
+    $first_area = $row['id'];
   }
 }
 
@@ -357,6 +361,10 @@ else
   {
     // If there are some areas to display, then show the area form
     generate_area_change_form($enabled_areas, $disabled_areas);
+    if (empty($area) && !empty($first_area)) {
+      // Save the first (the selected) area (to call `generate_new_room_form` for it).
+      $area = $first_area;
+    }
   }
 }
 
